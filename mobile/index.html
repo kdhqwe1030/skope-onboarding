@@ -51,10 +51,10 @@ html,body{overscroll-behavior-y:none}
    iOS 사파리·슬랙은 반투명 툴바 뒤까지 페이지를 그려서, 툴바 위까지만 채우면(100svh·innerHeight) 툴바 뒤로 다음 섹션의 흰색이 비쳐요. */
 :root{--app-h:100vh}
 @supports (height:100lvh){:root{--app-h:100lvh}}
-/* 페이지 바깥(튕길 때·사파리 툴바 뒤) 색: iOS(WebKit)는 html 배경 위에 body 배경을 겹쳐 정해요.
-   body가 흰색이면 바깥이 늘 흰색이 되니, body는 투명하게 두고 흰 배경은 main에 줘요. */
+/* iOS 26 Safari는 툴바 영역(특히 아래)을 html·body 배경색으로 칠해요(가장자리에 fixed/sticky 요소가 없거나, 스크롤 전일 때).
+   body가 흰색이거나 투명하면 흰색이 되니, html·body 둘 다 불투명한 보라로 두고 흰 배경은 main에만 줘요. */
 main{background:var(--bg-base)}
-body{margin:0;font:400 14px/1.5 var(--font-sans);color:var(--text-primary);background:transparent;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+body{margin:0;font:400 14px/1.5 var(--font-sans);color:var(--text-primary);background:#241744;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
