@@ -74,7 +74,8 @@ img{display:block}
 .gnb .login svg{width:18px;height:18px;flex:none}
 .gnb .login:active{transform:scale(.92)}
 .gnb.light .login{background:#fff;border-color:var(--border-default);color:var(--text-secondary);backdrop-filter:none}
-.progress-bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--color-brand);width:0;transform-origin:left}
+.progress-bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--color-brand);width:0;transform-origin:left;opacity:0;transition:opacity .3s}
+.gnb.light .progress-bar{opacity:1}
 
 /* ===== HERO ===== */
 .hero{position:relative;min-height:100vh;min-height:var(--app-h);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg-dark);color:#fff;text-align:center;isolation:isolate}
@@ -874,7 +875,8 @@ li.open .sb i{width:var(--w)}
   html{scroll-snap-type:y mandatory}
   .hero,.statement,.section,.cta{scroll-snap-align:start}
   .section{min-height:var(--app-h);display:flex;flex-direction:column;justify-content:center;padding:calc(72px + env(safe-area-inset-top,0px)) 0 32px}
-  .cta{min-height:var(--app-h);display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px}
+  /* 마지막 화면은 페이지 끝이라 툴바가 펼쳐진 상태 기준(100svh)으로: lvh면 툴바만큼 빈 공간이 더 내려가요 */
+  .cta{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px}
   /* 역할별 화면: 제목 + 카드 두 장이 한 화면에 들어가게 */
   #roles .sec-head{margin-bottom:18px}
   .roles{gap:12px}
@@ -1306,9 +1308,11 @@ function onView(el, fn, opts = { threshold: .3 }) {
 }
 
 /* ---------------- GNB ---------------- */
-const gnb = $('#gnb'), prog = $('#progress'), hero = $('#hero');
+const gnb = $('#gnb'), prog = $('#progress'), hero = $('#hero'), ctaEl = $('.cta');
 function onScroll() {
-  gnb.classList.toggle('light', scrollY > hero.offsetHeight - 70);
+  // 어두운 화면(첫 화면·마지막 화면) 위에서는 첫 화면과 같은 투명 헤더로
+  const ctaTop = ctaEl.getBoundingClientRect().top, gh = gnb.offsetHeight;
+  gnb.classList.toggle('light', scrollY > hero.offsetHeight - gh && ctaTop > gh / 2);
   const max = document.documentElement.scrollHeight - innerHeight;
   prog.style.width = (scrollY / Math.max(1, max)) * 100 + '%';
   statementTick();
